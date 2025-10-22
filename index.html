@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moi, c'est un sourire que je veux t'offrir</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background-image: url('https://i.pinimg.com/originals/6e/b9/16/6eb916d72ca2a7b65d769fd5ffea6f0c.png');
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #fff;
+            overflow-x: hidden;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        .birthday-section {
+            transition: opacity 1.5s ease;
+        }
+        
+        .birthday-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            color: #4A2021;
+        }
+        
+        .birthday-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #83394A;
+        }
+        
+        .cake-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 40px;
+        }
+        
+        .cake {
+            position: absolute;
+            width: 200px;
+            height: 100px;
+            background: #FADAD9;
+            border-radius: 10px 10px 0 0;
+            bottom: 80px;
+            left: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cake:before {
+            content: '';
+            position: absolute;
+            width: 220px;
+            height: 20px;
+            background: #F3C3C5;
+            border-radius: 10px;
+            top: -10px;
+            left: -10px;
+        }
+        
+        .cake:after {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 60px;
+            background: #ffb6c1;
+            border-radius: 10px 10px 0 0;
+            bottom: -60px;
+            left: 10px;
+        }
+        
+        .candle {
+            position: absolute;
+            width: 10px;
+            height: 40px;
+            background: #FCDB6D;
+            border-radius: 5px;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        
+        .candle:nth-child(2) {
+            left: 40%;
+        }
+        
+        .candle:nth-child(3) {
+            left: 60%;
+        }
+        
+        .candle:nth-child(4) {
+            left: 30%;
+        }
+        
+        .candle:nth-child(5) {
+            left: 70%;
+        }
+        
+        .flame {
+            position: absolute;
+            width: 15px;
+            height: 25px;
+            background: #FACF43;
+            border-radius: 50% 50% 20% 20%;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 1.5s infinite alternate;
+            box-shadow: 0 0 15px #ff8c00, 0 0 30px #ff4500;
+        }
+        
+        .valentine-section {
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            display: none;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #854553;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #854553;
+        }
+        
+        .instruction {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #E0A2A2;
+            font-weight: bold;
+        }
+        
+        .heart-container {
+            position: relative;
+            height: 200px;
+            margin-bottom: 40px;
+        }
+        
+        .heart {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            transition: transform 0.8s ease, top 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 1;
+            cursor: pointer;
+            width: 120px;
+            height: 120px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .heart svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+        }
+        
+        .letter-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 2px solid #ffb6c1;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+            color: #5a3d3d;
+        }
+        
+        .letter-container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .letter-content {
+            text-align: left;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .letter-content p {
+            margin-bottom: 20px;
+        }
+        
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            font-style: italic;
+            font-weight: bold;
+            color: #8b0000;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #ffebcd;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+            50% { transform: translateX(-50%) scale(0.9); opacity: 0.8; }
+        }
+        
+        @keyframes float {
+            0% { transform: translate(-50%, -50%) translateY(0px); }
+            50% { transform: translate(-50%, -50%) translateY(-15px); }
+            100% { transform: translate(-50%, -50%) translateY(0px); }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            25% { transform: translate(-50%, -50%) scale(1.1); }
+            50% { transform: translate(-50%, -50%) scale(1); }
+            75% { transform: translate(-50%, -50%) scale(1.05); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        .heart.clicked {
+            animation: heartbeat 0.8s ease;
+        }
+        
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            opacity: 0.7;
+        }
+        
+        .envelope svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .letter-container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .heart {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .birthday-title {
+                font-size: 2.5rem;
+            }
+            
+            .cake-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .cake {
+                width: 160px;
+                left: 45px;
+            }
+            
+            .cake:before {
+                width: 180px;
+            }
+            
+            .cake:after {
+                width: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Birthday Section -->
+        <div class="birthday-section" id="birthdaySection">
+            <h1 class="birthday-title">HAPPY BIRTHDAY MY LOVE</h1>
+            <p class="birthday-subtitle">Make a wish and blow out the candles</p>
+            
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="blowButton" class="instruction">
+                <i class="fas fa-wind"></i> Souffle les bougies
+            </button>
+        </div>
+        
+        <!-- Valentine Section -->
+        <div class="valentine-section" id="valentineSection">
+            <div class="header">
+                <h1>Pour mon prince CHARMANT</h1>
+                <div class="date"> Joyeux anniversaire Youyou</div>
+                <div class="instruction">Clique sur le coeur</div>
+            </div>
+            
+            <div class="heart-container">
+                <div class="envelope">
+                    <svg viewBox="0 0 100 100">
+                        <path d="M10,30 L50,10 L90,30 L90,70 L50,90 L10,70 Z" fill="#ffb6c1" stroke="#8b0000" stroke-width="1" />
+                    </svg>
+                </div>
+                <div class="heart" id="heart">
+                    <svg viewBox="0 0 32 29.6">
+                        <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+                        c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z" fill="#ff4d6d"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="letter-container" id="letter">
+                <div class="letter-content">
+                    <p>Mon Yosri,</p>
+                    
+                    <p>-Je l’ai écrite en anglais d’abord, puis j’ai essayé de la traduire, mais en français ça ne sonnait pas naturel du tout.
+<br>
+J’ai recommencé plusieurs fois, mais rien n’avait le même cœur, alors j’ai décidé de la garder en anglais, parce que c’est vraiment comme ça qu’elle est sortie de mon cœur. MAIS SI IL YA QUELQUES CHOSE QUE TU NAS PAS COMPRIS UNE LETTRE UN MOT UNE PHRASE DIT LE MOI OU JE TE PARDONNERAI PAS DE NE PAS ME L’AVOIT DIT D’ACCORD BABY? POURQUOI TU GRANDIS YOSRI ????? Reste mon petit baby
+<br><br>
+ ~~~~~~~~~~
+
+There are so many things I could say, but nothing will ever feel enough for you.
+
+Because how do you describe someone who has become the reason behind your peace, your laughter, your strength, your everything?
+
+
+
+You came into my life so quietly, and somehow you became the loudest part of my heart. Every day with you feels softer, brighter, and more real than anything I’ve ever known.
+
+The kind that made me fall completely, hopelessly in love.
+<br>
+
+
+You make me feel like I’m home, even when you’re far away. You make me feel like I can breathe again after holding my breath for too long. You bring calm into my chaos, and light into places I didn’t even realize had gone dark.
+
+<br>
+
+With you, everything feels different. You make me feel safe in ways I didn’t even know I needed. When you talk to me, it’s like the noise of the world fades away and all I can feel is peace. You make me laugh, and you remind me that love isn’t supposed to hurt, it’s supposed to heal❤️‍🩹.
+<br>
+<br>
+
+You make me feel like a little girl again, your little girl, loved and protected, 
+
+<br>
+
+There are moments I catch myself thinking about you for no reason, your voice, your laugh, the way you care, the way you make me feel like I matter. You are the warmth I look for after a long day, the thought that makes me smile without trying
+
+
+<br><br>
+But this isn’t just about what you do for me ,it’s about who you are.(ça c’est tres important)
+
+You’re strong, not just in the way you face life, but in the way you love deeply and endlessly. You care with your whole heart, even when no one’s watching. You have a soul that’s gentle and brave at the same time, and it’s one of the most beautiful things I’ve ever known.
+<br><br>
+
+
+I love the way you speak when you’re passionate about something( moi biensur je suis ta passion et ta seule passion ta intérêt ). I love the way your laugh sounds like a place I want to live in. I love how you make me feel like I’m your little world, even though you deserve the entire universe.
+
+Et ça me rend jalouse car je veux être celle(la seule☺️) qui t’offre l’amour du monde entier .
+
+
+<br><br>
+ Tu mérites tout, my love every joy, every success, every dream coming true. And if I could, I’d spend forever making sure you never forget how special you are, how loved you are, how much light you bring just by existing.
+
+<br><br>
+
+On your birthday, I want to celebrate you the boy with the kind eyes, the soft heart, and the soul that feels like home.
+
+You are ma compagnie préférée , my comfort, my safe place, my everything.
+
+
+<br><br>
+Joyeux anniversaire à l’homme dont je suis amoureuse ET JE DEVIENS TIMIDE EN ÉCRIVANT ÇAAAAAA comment tu fais pour ecrire des poemes sans que ça te rende tout rouge ?
+
+<br>
+
+I will always love you, no matter what happens.🤍</p>
+                    
+                    <p>Youyou</p>
+                    
+                    <div class="signature">Yours forever</div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                Made with ❤️ for your special day
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const birthdaySection = document.getElementById('birthdaySection');
+            const valentineSection = document.getElementById('valentineSection');
+            const blowButton = document.getElementById('blowButton');
+            const heart = document.getElementById('heart');
+            const letter = document.getElementById('letter');
+            const flames = document.querySelectorAll('.flame');
+            
+            // Blow out candles and transition to Valentine section
+            blowButton.addEventListener('click', function() {
+                // Blow out candles animation
+                flames.forEach(flame => {
+                    flame.style.animation = 'none';
+                    flame.style.opacity = '0';
+                    flame.style.transform = 'translateX(-50%) scale(0)';
+                });
+                
+                // Add blowing sound effect (optional)
+                const blowSound = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA');
+                blowSound.volume = 0.3;
+                blowSound.play().catch(e => console.log("Audio play failed:", e));
+                
+                // Transition to Valentine section
+                setTimeout(function() {
+                    birthdaySection.style.opacity = '0';
+                    
+                    setTimeout(function() {
+                        birthdaySection.style.display = 'none';
+                        valentineSection.style.display = 'block';
+                        
+                        setTimeout(function() {
+                            valentineSection.style.opacity = '1';
+                        }, 100);
+                    }, 1500);
+                }, 1000);
+            });
+            
+            // Heart click to reveal letter
+            heart.addEventListener('click', function() {
+                // Add clicked animation class
+                heart.classList.add('clicked');
+                
+                // Move the heart down after a short delay
+                setTimeout(function() {
+                    heart.style.top = '80%';
+                    heart.style.transform = 'translate(-50%, -50%) scale(0.7)';
+                    
+                    // Show the letter after the heart has moved
+                    setTimeout(function() {
+                        letter.classList.add('show');
+                    }, 800);
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
